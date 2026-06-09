@@ -6,7 +6,7 @@ from pathlib import Path
 from flask import Flask, flash, redirect, render_template, request, send_file, url_for
 from werkzeug.utils import secure_filename
 
-from brs_parser import extract_document_name, extract_introduction
+from brs_parser import extract_document_name, extract_purpose_sections
 from ods_updater import generate_from_template
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -77,13 +77,13 @@ def generate():
         template_path = DEFAULT_TEMPLATE
 
     try:
-        introduction = extract_introduction(brs_path)
+        purpose_sections = extract_purpose_sections(brs_path)
         document_name = extract_document_name(brs_path)
         output_path = generate_from_template(
             template_path=template_path,
             cr_number=cr_number,
             deployment_date=deployment_date,
-            purpose_text=introduction,
+            purpose_sections=purpose_sections,
             cr_description=document_name,
             files_components=files_components,
         )
