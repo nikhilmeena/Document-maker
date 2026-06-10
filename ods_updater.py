@@ -49,6 +49,7 @@ def _set_cell_purpose(cell: TableCell, sections: list[PurposeSection], document)
         header.addText(f"{section.number}. ")
         header.addElement(Span(stylename=bold_style, text=section.title))
         cell.addElement(header)
+        cell.addElement(P())
 
         for line in section.lines:
             cell.addElement(P(text=line))
